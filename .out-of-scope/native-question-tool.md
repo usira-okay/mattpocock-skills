@@ -1,19 +1,13 @@
-# Grilling through the harness's native question tool
+# Plain-text-only grilling or single-harness tool lock-in
 
-Grilling sessions (`/grilling`, `/grill-me`, `/grill-with-docs`, and grilling inside other skills) ask their questions as plain chat text. Requests to route them through a harness's built-in question UI (Claude Code's `AskUserQuestion`, a host "question tool", a structured or batched questionnaire mode) are out of scope.
+In this fork, grilling sessions (`/grilling`, `/grill-me`, `/grill-with-docs`, and grilling inside other skills) prefer the host harness's native interactive question UI (such as `AskUserQuestion`, `ask_question`, or `ask_user`), placing the recommended answer first with `(Recommended)` and falling back to plain chat text only when no interactive question tool is available.
+
+Requests to revert the default back to plain-text-only rounds, or to hardcode one vendor's tool schema while dropping the harness-neutral fallback, are out of scope.
 
 ## Why this is out of scope
 
-The skills are harness-neutral text. They run in Claude Code, Codex, Copilot, Cursor and anything else skills.sh installs into, and each harness has a different question tool, or none. Naming one harness's tool in the skill means either a harness-specific branch in every grilling skill, or a skill that only works properly in one place.
+Interactive question UIs let users review frontier recommendations and answer multi-decision rounds cleanly without formatting numbered chat replies by hand, while built-in "Other" or free-text inputs preserve open-ended answers when the user disagrees with the pre-populated options.
 
-The question UI also changes the grilling itself. Structured pickers push the model towards multiple-choice questions with pre-baked answers, which is the opposite of what grilling is for: open questions you answer in your own words, one branch of the decision tree at a time. I've tried the `AskUserQuestion` UI and don't want it in these skills.
+At the same time, these skills run across Claude Code, Antigravity, Codex, Copilot, Cursor, and other harnesses that `skills.sh` installs into. Keeping the instruction harness-neutral with a plain-text fallback ensures the skill uses native interactive prompts wherever they exist without breaking in plain chat environments.
 
-If you prefer your harness's question tool, say so in your own `CLAUDE.md` / `AGENTS.md` ("when grilling, ask via AskUserQuestion"). That's a one-line, per-user preference, and it doesn't need the shared skill to know about it.
-
-## Prior requests
-
-- #19: "grill-me: not always using the question tool"
-- #643: "Proposal: Use AskQuestion for structured input during grilling sessions"
-- #840: "Use host's question tool for grilling sessions"
-- #1107: "Grilling doesn't use Agent's native QA tool OOTB"
-- #1152: "Proposal: experimental HTML questionnaire mode for batch grilling"
+If you prefer plain chat text even when your harness provides a question tool, state that preference in your own `CLAUDE.md` or `AGENTS.md` ("when grilling, ask questions in plain chat text instead of using the question tool").
